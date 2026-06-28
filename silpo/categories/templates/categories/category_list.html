@@ -45,11 +45,11 @@
 
                 {% if user.is_authenticated %}
                 <button
-                    {% comment %} onclick="openDeleteModal('{{ cat.id }}', '{{ cat.name }}')" {% endcomment %}
+                    onclick="openDeleteModal('{{ cat.id }}', '{{ cat.name }}')"
                     class="w-full rounded-lg border border-red-500/30 bg-red-500/10 py-2 text-red-400">
                     Видалити
                 </button>
-                  <a href=""
+                  <a href="{%url 'categories:update' cat.pk%}"
                     class="mt-2 block w-full rounded-lg border border-blue-500/30 bg-blue-500/10 py-2 text-center text-blue-400 hover:bg-blue-500/20 transition">
                       Оновити
                   </a>
@@ -104,7 +104,7 @@
 
 
 
-{% comment %} <script>
+<script>
     function openDeleteModal(id, name) {
 
         document.getElementById('deleteText').innerText =
@@ -129,6 +129,6 @@
             closeDeleteModal();
         }
     });
-</script> {% endcomment %}
+</script> 
 
 {% endblock %}
