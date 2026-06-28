@@ -1,0 +1,134 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="min-h-screen bg-gray-900 py-10 px-4">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="flex items-center justify-between mb-8 flex-wrap gap-4">
+      <h2 class="text-3xl font-bold text-white">Категорії</h2>
+
+      {% if user.is_authenticated %}
+        <a href="{% url 'categories:create' %}"
+           class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+          Створити категорію
+        </a>
+      {% endif %}
+    </div>
+
+    {% if categories %}
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
+        {% for cat in categories %}
+          <div class="flex flex-col overflow-hidden rounded-2xl bg-gray-800 shadow-xl">
+            <img src="/images/categories/{{ cat.image }}"
+                 alt="{{ cat.name }}"
+                 class="h-48 w-full object-cover">
+
+            <div class="flex flex-grow flex-col p-5">
+              <h5 class="mb-2 text-center text-lg font-bold text-white">{{ cat.name }}</h5>
+
+              {% if cat.slug %}
+                <div class="mb-3 flex justify-center">
+                  <span class="rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-1 font-mono text-xs text-indigo-400">
+                    {{ cat.slug }}
+                  </span>
+                </div>
+              {% endif %}
+
+              <p class="flex-grow text-sm text-gray-400">
+                {{ cat.description|truncatechars:100 }}
+              </p>
+
+                {% if user.is_authenticated %}
+                <button
+                    {% comment %} onclick="openDeleteModal('{{ cat.id }}', '{{ cat.name }}')" {% endcomment %}
+                    class="w-full rounded-lg border border-red-500/30 bg-red-500/10 py-2 text-red-400">
+                    Видалити
+                </button>
+                  <a href=""
+                    class="mt-2 block w-full rounded-lg border border-blue-500/30 bg-blue-500/10 py-2 text-center text-blue-400 hover:bg-blue-500/20 transition">
+                      Оновити
+                  </a>
+
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+    {% else %}
+      <div class="py-16 text-center">
+        <h4 class="text-xl text-gray-400">Категорій ще немає</h4>
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+
+<div id="deleteModal"
+     class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60">
+
+    <div class="w-full max-w-md rounded-xl bg-gray-800 p-6 shadow-2xl">
+
+        <h3 class="mb-4 text-xl font-bold text-white">
+            Підтвердження видалення
+        </h3>
+
+        <p id="deleteText"
+           class="mb-6 text-gray-300">
+        </p>
+
+        <form id="deleteForm" method="post">
+            {% csrf_token %}
+
+            <div class="flex gap-3">
+                <button type="button"
+                        onclick="closeDeleteModal()"
+                        class="flex-1 rounded-lg bg-gray-700 py-2 text-white hover:bg-gray-600 transition">
+                    Скасувати
+                </button>
+
+                <button type="submit"
+                        class="flex-1 rounded-lg bg-red-600 py-2 text-white hover:bg-red-500 transition">
+                    Видалити
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+
+
+{% comment %} <script>
+    function openDeleteModal(id, name) {
+
+        document.getElementById('deleteText').innerText =
+            `Видалити категорію "${name}"?`;
+
+        const urlTemplate = "{% url 'categories:delete' 0 %}";
+
+        document.getElementById('deleteForm').action =
+            urlTemplate.replace('0', id);
+
+        document.getElementById('deleteModal')
+            .classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+        document.getElementById('deleteModal')
+            .classList.add('hidden');
+    }
+
+    document.getElementById('deleteModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeDeleteModal();
+        }
+    });
+</script> {% endcomment %}
+
+{% endblock %}
