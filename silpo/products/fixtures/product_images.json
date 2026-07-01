@@ -1,0 +1,36 @@
+[
+  {
+    "product_slug": "pomidory",
+    "images": [
+      {"url": "https://images.silpo.ua/v2/products/1000x1000/webp/68622333-6dd6-40c4-8f30-5b97340dc168.png", "priority": 0},
+      {"url": "https://images.silpo.ua/v2/products/1000x1000/webp/e39f8776-dc36-4274-94b1-7031cf097b32.png", "priority": 1},
+      {"url": "https://images.silpo.ua/v2/products/1000x1000/webp/ee915f60-f397-4949-9bd2-15d01edbd88f.png", "priority": 2}
+    ]
+  },
+  {
+    "product_slug": "yabluka",
+    "images": [
+      {"url": "https://images.silpo.ua/v2/products/1000x1000/webp/109ba4e7-8515-409c-91d9-a452fafdfb92.png", "priority": 0},
+      {"url": "https://images.silpo.ua/v2/products/1000x1000/webp/aa6a8c93-33f6-4ba5-b8e2-b400918e4b9e.png", "priority": 1}
+    ]
+  },
+  {
+    "product_slug": "moloko-2-5",
+    "images": [
+      {"url": "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=600", "priority": 0}
+    ]
+  },
+  {
+    "product_slug": "khlib-pshenychnyi",
+    "images": [
+      {"url": "https://images.unsplash.com/photo-1549931319-a545749fcd2b?w=600", "priority": 0},
+      {"url": "https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=600", "priority": 1}
+    ]
+  },
+  {
+    "product_slug": "file-kuriachoho-stehna",
+    "images": [
+      {"url": "https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=600", "priority": 0}
+    ]
+  }
+]

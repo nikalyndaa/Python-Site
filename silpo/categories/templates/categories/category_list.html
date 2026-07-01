@@ -24,10 +24,12 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
         {% for cat in categories %}
           <div class="flex flex-col overflow-hidden rounded-2xl bg-gray-800 shadow-xl">
-            <img src="/images/categories/{{ cat.image }}"
-                 alt="{{ cat.name }}"
-                 class="h-48 w-full object-cover">
-
+            <a href="{% url 'products:products_by_category' cat.slug %}">
+                <img src="/images/categories/{{ cat.image }}"
+                    alt="{{ cat.name }}"
+                    class="h-48 w-full object-cover">
+            </a>
+          
             <div class="flex flex-grow flex-col p-5">
               <h5 class="mb-2 text-center text-lg font-bold text-white">{{ cat.name }}</h5>
 

@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Овочі",
+    "slug": "vegetables",
+    "description": "Свіжі органічні овочі",
+    "image": "https://images.silpo.ua/v2/categories/200x200/webp/_pos--right_/986f891f-ffd9-4224-8927-41a0eb5ccbc1.png"
+  },
+  {
+    "name": "Фрукти",
+    "slug": "fruits",
+    "description": "Сочні спілі фрукти прямо з саду",
+    "image": "https://images.silpo.ua/v2/categories/200x200/webp/_pos--right_/aa8c41de-6ffd-4b7c-9e86-999a2d249dfa.png"
+  },
+  {
+    "name": "Молочні продукти",
+    "slug": "dairy",
+    "description": "Молоко, сир, йогурти та інша молочна продукція",
+    "image": "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600"
+  },
+  {
+    "name": "Хлібобулочні вироби",
+    "slug": "bakery",
+    "description": "Свіжий хліб, випічка та кондитерські вироби",
+    "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600"
+  },
+  {
+    "name": "М'ясо та риба",
+    "slug": "meat-fish",
+    "description": "Свіже м'ясо, птиця та риба",
+    "image": "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=600"
+  }
+]

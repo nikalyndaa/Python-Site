@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Помідори",
+    "slug": "pomidory",
+    "category_slug": "vegetables",
+    "description": "Сочні червоні помідори, вирощені в теплиці",
+    "price": 45.00
+  },
+  {
+    "name": "Яблука",
+    "slug": "yabluka",
+    "category_slug": "fruits",
+    "description": "Червоні хрусткі яблука, багаті на вітаміни",
+    "price": 40.00
+  },
+  {
+    "name": "Молоко 2.5%",
+    "slug": "moloko-2-5",
+    "category_slug": "dairy",
+    "description": "Пастеризоване молоко жирністю 2.5%, 1 л",
+    "price": 38.50
+  },
+  {
+    "name": "Хліб пшеничний",
+    "slug": "khlib-pshenychnyi",
+    "category_slug": "bakery",
+    "description": "Свіжоспечений пшеничний хліб",
+    "price": 28.00
+  },
+  {
+    "name": "Філе курячого стегна",
+    "slug": "file-kuriachoho-stehna",
+    "category_slug": "meat-fish",
+    "description": "Охолоджене філе курячого стегна без кістки",
+    "price": 149.00
+  }
+]

@@ -100,3 +100,5 @@ def category_update(request,pk):
                                                                'category': category,
                                                                'is_update': True}, )
 
+
+
