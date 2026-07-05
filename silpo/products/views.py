@@ -104,3 +104,8 @@ def product_update(request,id):
         form = ProductForm(instance=product)
 
     return render(request, 'product_create.html', {'form': form, 'product': product, 'is_update': True})
+
+
+def product_detail(request,slug):
+    product = get_object_or_404(Product.objects.prefetch_related('images'), slug=slug)
+    return render(request, 'product_detail.html', {'product': product})

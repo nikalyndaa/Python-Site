@@ -1,0 +1,205 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-900 py-10 px-4">
+  <div class="max-w-5xl mx-auto">
+
+    <a href="{% url 'products:show_products' %}"
+       class="mb-6 inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+      Назад до продуктів
+    </a>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 rounded-2xl bg-gray-800 p-6 shadow-xl">
+
+      <div>
+        {% with product.images.all as images %}
+          {% if images %}
+            <div class="overflow-hidden rounded-xl bg-gray-900 cursor-zoom-in"
+                 onclick="openLightbox(0)">
+              <img id="mainImage"
+                   src="{{ images.0.image.url }}"
+                   alt="{{ product.name }}"
+                   class="w-full h-96 object-cover">
+            </div>
+
+            {% if images|length > 1 %}
+              <div class="mt-4 grid grid-cols-4 gap-3">
+                {% for img in images %}
+                  <button type="button"
+                          onclick="openLightbox({{ forloop.counter0 }})"
+                          class="overflow-hidden rounded-lg border-2 border-transparent hover:border-indigo-500 transition">
+                    <img src="{{ img.image.url }}"
+                         alt="{{ product.name }}"
+                         class="h-20 w-full object-cover">
+                  </button>
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% else %}
+            <div class="flex h-96 w-full items-center justify-center rounded-xl bg-gray-900">
+              <svg class="w-16 h-16 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                      d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+          {% endif %}
+        {% endwith %}
+      </div>
+
+      <div class="flex flex-col">
+        <h1 class="mb-3 text-3xl font-bold text-white">{{ product.name }}</h1>
+
+        <div class="mb-4 flex flex-wrap items-center gap-2">
+          <span class="rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-xs font-medium text-violet-400">
+            {{ product.category.name }}
+          </span>
+          {% if product.slug %}
+            <span class="rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 font-mono text-xs text-indigo-400">
+              {{ product.slug }}
+            </span>
+          {% endif %}
+        </div>
+
+        <p class="mb-6 flex-grow whitespace-pre-line text-gray-300">
+          {{ product.description|default:"Опис відсутній" }}
+        </p>
+
+        <div class="mb-6">
+          <span class="text-3xl font-bold text-emerald-400">{{ product.price }} ₴</span>
+        </div>
+
+        {% if user.is_authenticated %}
+          <div class="flex gap-3">
+            <a href="{% url 'products:update' product.id %}"
+               class="flex-1 rounded-lg border border-blue-500/30 bg-blue-500/10 py-2.5 text-center text-blue-400 hover:bg-blue-500/20 transition">
+              Оновити
+            </a>
+            <button onclick="openDeleteModal('{{ product.id }}', '{{ product.name }}')"
+                    class="flex-1 rounded-lg border border-red-500/30 bg-red-500/10 py-2.5 text-red-400 hover:bg-red-500/20 transition">
+              Видалити
+            </button>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="deleteModal"
+     class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60">
+  <div class="w-full max-w-md rounded-xl bg-gray-800 p-6 shadow-2xl">
+    <h3 class="mb-4 text-xl font-bold text-white">Підтвердження видалення</h3>
+    <p id="deleteText" class="mb-6 text-gray-300"></p>
+    <form id="deleteForm" method="post">
+      {% csrf_token %}
+      <div class="flex gap-3">
+        <button type="button" onclick="closeDeleteModal()"
+                class="flex-1 rounded-lg bg-gray-700 py-2 text-white hover:bg-gray-600 transition">
+          Скасувати
+        </button>
+        <button type="submit"
+                class="flex-1 rounded-lg bg-red-600 py-2 text-white hover:bg-red-500 transition">
+          Видалити
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="lightbox"
+     class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-black/90 px-4">
+
+  <button onclick="closeLightbox()"
+          class="absolute top-5 right-5 text-white/70 hover:text-white transition">
+    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+    </svg>
+  </button>
+
+  <button onclick="changeSlide(-1)"
+          class="absolute left-3 md:left-8 text-white/70 hover:text-white transition">
+    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+    </svg>
+  </button>
+
+  <img id="lightboxImage"
+       src=""
+       alt="{{ product.name }}"
+       class="max-h-[90vh] max-w-[85vw] rounded-lg object-contain shadow-2xl select-none">
+
+  <button onclick="changeSlide(1)"
+          class="absolute right-3 md:right-8 text-white/70 hover:text-white transition">
+    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+    </svg>
+  </button>
+
+  <div id="lightboxCounter"
+       class="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-white/10 px-3 py-1 text-sm text-white">
+  </div>
+</div>
+
+<script>
+    const productImages = [
+        {% for img in product.images.all %}
+            "{{ img.image.url }}"{% if not forloop.last %},{% endif %}
+        {% endfor %}
+    ];
+    let currentSlide = 0;
+
+    function openLightbox(index) {
+        if (!productImages.length) return;
+        currentSlide = index;
+        updateLightbox();
+        document.getElementById('lightbox').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox').classList.add('hidden');
+        document.body.style.overflow = '';
+    }
+
+    function changeSlide(direction) {
+        currentSlide = (currentSlide + direction + productImages.length) % productImages.length;
+        updateLightbox();
+    }
+
+    function updateLightbox() {
+        document.getElementById('lightboxImage').src = productImages[currentSlide];
+        document.getElementById('lightboxCounter').innerText =
+            `${currentSlide + 1} / ${productImages.length}`;
+    }
+
+    document.getElementById('lightbox').addEventListener('click', function (e) {
+        if (e.target === this) closeLightbox();
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (document.getElementById('lightbox').classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') changeSlide(-1);
+        if (e.key === 'ArrowRight') changeSlide(1);
+    });
+
+    function openDeleteModal(id, name) {
+        document.getElementById('deleteText').innerText = `Видалити продукт "${name}"?`;
+        const urlTemplate = "{% url 'products:delete' 0 %}";
+        document.getElementById('deleteForm').action = urlTemplate.replace('0', id);
+        document.getElementById('deleteModal').classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+        document.getElementById('deleteModal').classList.add('hidden');
+    }
+
+    document.getElementById('deleteModal').addEventListener('click', function (e) {
+        if (e.target === this) closeDeleteModal();
+    });
+</script>
+{% endblock %}
