@@ -1,0 +1,234 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center bg-gray-900 px-4 py-10">
+    <div class="w-full max-w-xl rounded-2xl bg-gray-800 p-8 shadow-xl">
+
+        <h1 class="text-3xl font-bold text-center text-white mb-8">
+            {% if is_update %}
+              Редагувати категорію
+            {% else %}
+              Створити категорію
+            {% endif %}
+        </h1>
+
+        <form method="post" enctype="multipart/form-data" class="space-y-5">
+            {% csrf_token %}
+
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">{{ product_form.category.label }}</label>
+                {{ form.category }}
+                {% if form.category.errors %}
+                    <div class="mt-1 text-sm text-red-400">{{ product_form.category.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">{{ product_form.name.label }}</label>
+                {{ form.name }}
+                {% if form.name.errors %}
+                    <div class="mt-1 text-sm text-red-400">{{ product_form.name.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">{{ product_form.description.label }}</label>
+                {{ form.description }}
+                {% if form.description.errors %}
+                    <div class="mt-1 text-sm text-red-400">{{ product_form.description.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">{{ product_form.slug.label }}</label>
+                {{ form.slug }}
+                {% if form.slug.errors %}
+                    <div class="mt-1 text-sm text-red-400">{{ product_form.slug.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">{{ product_form.price.label }}</label>
+                {{ form.price }}
+                {% if form.price.errors %}
+                    <div class="mt-1 text-sm text-red-400">{{ product_form.price.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">
+                    Зображення продукту
+                </label>
+                
+                 <input type="file"
+                       name="images" 
+                       id="id_images" 
+                       multiple 
+                       accept="image/*"
+                       class="w-full rounded-lg border border-gray-700 bg-gray-900 px-4 py-2.5 text-sm text-gray-400 file:mr-4 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-500 focus:outline-none">
+
+                <div id="preview-container"
+                    class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+                </div>
+
+            </div>
+
+            <button type="submit"
+                    class="w-full rounded-lg bg-indigo-600 py-3 font-semibold text-white transition hover:bg-indigo-500">
+                {% if is_update %}
+                    Оновити
+                {% else %}
+                    Створити
+                {% endif %}
+            </button>
+
+        </form>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+
+
+<script>
+const fileInput = document.getElementById('id_images');
+const previewContainer = document.getElementById('preview-container');
+
+let selectedFiles = [];
+
+fileInput.addEventListener('change', function () {
+
+    // додаємо нові файли
+    [...this.files].forEach(file => {
+        selectedFiles.push(file);
+    });
+
+    renderPreview();
+});
+
+function renderPreview() {
+
+    previewContainer.innerHTML = '';
+
+    selectedFiles.forEach((file, index) => {
+
+        const reader = new FileReader();
+
+        reader.onload = function (e) {
+
+            const item = document.createElement('div');
+
+            item.className =
+                "relative rounded-xl overflow-hidden bg-gray-700 cursor-move";
+
+            item.dataset.index = index;
+
+            item.innerHTML = `
+                <img src="${e.target.result}"
+                     class="w-full h-40 object-cover">
+
+                <button type="button"
+                        class="remove-btn absolute top-2 right-2 bg-red-600 hover:bg-red-500 text-white rounded-full w-8 h-8"
+                        data-index="${index}">
+                    ✕
+                </button>
+
+                ${index === 0
+                    ? '<div class="absolute bottom-0 left-0 right-0 bg-indigo-600 text-white text-center py-1 text-sm">Головне фото</div>'
+                    : ''}
+            `;
+
+            previewContainer.appendChild(item);
+        };
+
+        reader.readAsDataURL(file);
+    });
+}
+</script>
+
+<script>
+new Sortable(previewContainer, {
+    animation: 150,
+
+    onEnd: function (evt) {
+
+        const movedItem = selectedFiles.splice(evt.oldIndex, 1)[0];
+
+        selectedFiles.splice(evt.newIndex, 0, movedItem);
+
+        renderPreview();
+    }
+});
+</script>
+
+<script>
+previewContainer.addEventListener('click', function (e) {
+
+    if (!e.target.classList.contains('remove-btn'))
+        return;
+
+    const index = Number(e.target.dataset.index);
+
+    selectedFiles.splice(index, 1);
+
+    renderPreview();
+});
+</script>
+
+<script>
+const form = document.querySelector('form');
+
+form.addEventListener('submit', function () {
+
+    const dt = new DataTransfer();
+
+    selectedFiles.forEach(file => {
+        dt.items.add(file);
+    });
+
+    fileInput.files = dt.files;
+});
+</script>
+
+<script>
+  function slugify(text) {
+    return text
+      .toLowerCase()
+      .trim()
+      .replace(/[абвгґдеєжзиіїйклмнопрстуфхцчшщьюяъыэё]/g, function(char) {
+        const map = {
+          'а':'a','б':'b','в':'v','г':'h','ґ':'g','д':'d','е':'e','є':'ie',
+          'ж':'zh','з':'z','и':'y','і':'i','ї':'i','й':'i','к':'k','л':'l',
+          'м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u',
+          'ф':'f','х':'kh','ц':'ts','ч':'ch','ш':'sh','щ':'shch','ь':'',
+          'ю':'iu','я':'ia','ъ':'','ы':'y','э':'e','ё':'io'
+        };
+        return map[char] || char;
+      })
+      .replace(/[^a-z0-9\s-]/g, '')
+      .replace(/\s+/g, '-')
+      .replace(/-+/g, '-');
+  }
+
+  const nameInput = document.querySelector('input[name="name"]');
+  const slugInput = document.querySelector('input[name="slug"]');
+
+  nameInput.addEventListener('input', function () {
+    if (!slugInput.dataset.manual) {
+      slugInput.value = slugify(this.value);
+    }
+  });
+
+  slugInput.addEventListener('input', function () {
+    this.dataset.manual = 'true';
+  });
+
+  slugInput.addEventListener('blur', function () {
+    if (this.value === '') {
+      delete this.dataset.manual;
+      this.value = slugify(nameInput.value);
+    }
+  });
+</script>
+
+{% endblock %}
